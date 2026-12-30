@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { buildSkyline } from './skyline.js';
+import { buildSkyline } from './skyline.js?v=4.1';
 
 /* Berkeley Earth: 22 µg/m³ for a day ≈ 1 cigarette. Delhi 2024 average: 91.6 µg/m³ (IQAir). */
 const CIGS_PER_DAY = 91.6 / 22;
