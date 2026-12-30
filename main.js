@@ -173,8 +173,8 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03,0.026,0.024)*(0.7+0.6*fbm(vOb
   };
   // lungs in centimetres inside the chest: about 25 cm tall and 29 cm across
   const lungs = new THREE.Group();
-  lungs.scale.set(7.1, 7.1, 10);
-  lungs.position.set(0, 128.5, -0.5);
+  lungs.scale.set(8.4, 7.6, 10.5);
+  lungs.position.set(0, 129.5, -0.5);
   person.add(lungs);
   const lungL = makeLung(1), lungR = makeLung(-1);
   lungs.add(lungL, lungR);
@@ -253,7 +253,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03,0.026,0.024)*(0.7+0.6*fbm(vOb
 
   // W is the posed vertex in person space (cm). The chest window and the breath both use it.
   const WIN = `
-float xwin(vec3 W){ vec2 q = (W.xy - vec2(0.0,126.5)) / vec2(16.5,19.0); return (1.0 - smoothstep(0.62,1.0,length(q))) * smoothstep(-4.0,4.0,W.z); }`;
+float xwin(vec3 W){ vec2 q = (W.xy - vec2(0.0,127.0)) / vec2(17.0,19.5); return (1.0 - smoothstep(0.62,1.0,length(q))) * smoothstep(-4.0,4.0,W.z); }`;
   const patchVertex = (sh) => {
     sh.uniforms.uBreath = uBreath;
     sh.vertexShader = sh.vertexShader
@@ -327,7 +327,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     skin.renderOrder = 3;
 
     // inside of the chest, seen through the window
-    const cavMat = new THREE.MeshStandardMaterial({ color: '#5a2a26', roughness: 0.8, side: THREE.BackSide, fog: false });
+    const cavMat = new THREE.MeshStandardMaterial({ color: '#7a3832', emissive: new THREE.Color('#4a1714'), roughness: 0.85, side: THREE.BackSide, fog: false });
     cavMat.onBeforeCompile = (sh) => {
       patchVertex(sh);
       sh.uniforms.uXray = uXray;
@@ -348,15 +348,15 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
 
   /* ---- The journey: a camera stop and a year for each section ---- */
   const STOPS = [
-    [[0, 0.15, 8.8], [0, 0.05, 0]],
+    [[0, 0.3, 7.4], [0, 0.1, 0]],
     [[1.05, 1.95, 2.2], [0, 1.82, 0.2]],
     [[-1.5, 1.35, 3.3], [0, 1.05, 0]],
-    [[1.25, 1.05, 2.6], [0, 0.95, 0]],
+    [[1.25, 1.1, 2.8], [0, 1.0, 0]],
     [[-0.85, 1.0, 2.2], [0, 0.92, 0]],
     [[0, 0.95, 2.05], [0, 0.92, 0]],
     [[0, 0.8, 4.1], [0, 0.8, 0]],
-    [[-2.3, 0.3, 8.2], [0, 0.1, 0]],
-    [[0, 0.15, 9.2], [0, 0.05, 0]],
+    [[-2.1, 0.4, 7.2], [0, 0.15, 0]],
+    [[0, 0.3, 7.8], [0, 0.1, 0]],
   ];
   const sections = [...document.querySelectorAll('section[data-step]')];
   const YEARS = sections.map((s) => (s.dataset.year === undefined ? null : +s.dataset.year));
