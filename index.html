@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pollution Detector: Delhi's air and your lungs</title>
+<meta name="claude:search" content="A scroll-driven 3D story about how breathing Delhi's polluted air damages human lungs. As you scroll, a stylised 3D pair of lungs fills with smog particles and darkens while sections explain PM2.5, Delhi's pollution levels, winter smog, health effects, children's lungs, cigarette equivalents, life expectancy lost and what people can do. Dark smoggy look with coral lungs, an air pollution explainer and data story.">
+<meta name="description" content="A scroll-driven 3D story of what breathing Delhi's air does to your lungs, with sourced figures from WHO, IQAir, AQLI and peer-reviewed research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+
+<div id="stage" aria-hidden="true"><canvas id="scene"></canvas><div class="haze"></div></div>
+
+<header class="bar">
+  <span class="brand">Pollution Detector</span>
+  <div class="meter" aria-hidden="true"><span>Smog in the scene</span><i><b id="meterFill"></b></i></div>
+  <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+</header>
+
+<main id="story">
+
+  <section class="hero" data-step="0">
+    <div class="copy">
+      <p class="kicker">Delhi, every winter and most of the year</p>
+      <h1>Every breath in Delhi leaves something behind.</h1>
+      <p class="hi" lang="hi">दिल्ली की हर साँस फेफड़ों में कुछ छोड़ जाती है।</p>
+      <p class="lead">Scroll to watch a healthy pair of lungs breathe the city's air. Everything you read on the way is taken from published sources, listed at the end.</p>
+      <p class="hint">Scroll</p>
+    </div>
+  </section>
+
+  <section data-step="1">
+    <div class="copy card">
+      <h2>The enemy is smaller than you can see.</h2>
+      <p class="hi" lang="hi">दुश्मन इतना छोटा है कि दिखता नहीं।</p>
+      <p>PM2.5 means particles 2.5 micrometres across or smaller. A human hair is about 70 micrometres wide, roughly 30 times wider than the largest of these particles.</p>
+      <div class="scale reveal">
+        <div class="dot hair"><span></span><em>Human hair, ~70 µm</em></div>
+        <div class="dot pm10"><span></span><em>PM10, ≤10 µm</em></div>
+        <div class="dot pm25"><span></span><em>PM2.5, ≤2.5 µm</em></div>
+      </div>
+      <p>Your nose and throat stop bigger dust. These fine particles slip past them and travel deep into the lungs.</p>
+      <p class="src">Source: US EPA, Particulate Matter Basics.</p>
+    </div>
+  </section>
+
+  <section data-step="2">
+    <div class="copy card wide">
+      <h2>Delhi's air carries about 18 times the safe limit.</h2>
+      <p class="hi" lang="hi">दिल्ली की हवा में सुरक्षित सीमा से करीब 18 गुना ज़्यादा प्रदूषण।</p>
+      <p>Average fine-particle (PM2.5) pollution, in micrograms per cubic metre of air:</p>
+      <div class="bars reveal" id="bars"></div>
+      <p class="src">Sources: WHO Air Quality Guidelines 2021; CPCB national standard; IQAir World Air Quality Report 2024; AQLI, "Delhi Air Pollution: 8 Things You Should Know".</p>
+    </div>
+  </section>
+
+  <section data-step="3">
+    <div class="copy card wide">
+      <h2>Winter turns a bad year into a dangerous season.</h2>
+      <p class="hi" lang="hi">सर्दियों में हालात सबसे ख़राब होते हैं।</p>
+      <p>Most of Delhi's PM2.5 comes from the city and region all year round. Crop stubble burning adds little across the whole year, but in the weeks before winter it can make up about 30% of the pollution, while cold, still air keeps the smoke close to the ground.</p>
+      <h3>Where Delhi's PM2.5 comes from, across a year</h3>
+      <div class="stack-bar reveal" id="sources" role="img" aria-label="Vehicles 20%, road and construction dust 20%, industry 20%, open waste and biomass burning 10 to 15%, crop stubble burning 3% across the year and about 30% in the weeks before winter, other sources the rest."></div>
+      <ul class="legend" id="sourceLegend"></ul>
+      <h3>India's air quality index (AQI) bands</h3>
+      <div class="aqi reveal" id="aqi"></div>
+      <p>On some winter days, the 24-hour PM2.5 level in Delhi goes above 250 µg/m³. Delhi's emergency action plan (GRAP) starts at 90 µg/m³ in a day, and its strictest bans start above 250.</p>
+      <p class="src">Sources: AQLI, "Delhi Air Pollution: 8 Things You Should Know" (source shares and winter levels); CPCB National Air Quality Index (AQI bands).</p>
+    </div>
+  </section>
+
+  <section data-step="4">
+    <div class="copy card">
+      <h2>Where the particles go once you breathe them in.</h2>
+      <p class="hi" lang="hi">साँस के साथ कण कहाँ तक जाते हैं।</p>
+      <ol class="path reveal">
+        <li><b>Nose and throat</b>Larger dust gets trapped here. PM2.5 mostly does not.</li>
+        <li><b>Windpipe and bronchi</b>The airways branch again and again, getting narrower each time.</li>
+        <li><b>Alveoli</b>Millions of tiny air sacs where oxygen enters the blood. Fine particles settle here.</li>
+        <li><b>Blood, heart and brain</b>The finest particles and the inflammation they cause reach the rest of the body.</li>
+      </ol>
+      <p>That is why the WHO links fine-particle pollution to heart disease and stroke, not only to lung disease. Of the roughly 4.5 million deaths a year it attributes to outdoor PM2.5 worldwide:</p>
+      <div class="split reveal" id="deaths"></div>
+      <p class="src">Source: WHO fact sheet, Ambient (outdoor) air quality and health.</p>
+    </div>
+  </section>
+
+  <section data-step="5">
+    <div class="copy card">
+      <h2>Children's lungs are still growing.</h2>
+      <p class="hi" lang="hi">बच्चों के फेफड़े अभी बढ़ ही रहे हैं।</p>
+      <p>A 2021 study in <i>Lung India</i> tested the breathing of adolescent schoolchildren in Delhi and in two less polluted southern cities, Kottayam and Mysuru.</p>
+      <div class="kids reveal">
+        <div><strong data-count="29.4" data-dec="1">0</strong><span>% of Delhi children had airflow obstruction on lung testing</span></div>
+        <div><strong data-count="22.6" data-dec="1">0</strong><span>% in Kottayam and Mysuru</span></div>
+      </div>
+      <p>Airflow obstruction means air does not flow out of the lungs as freely as it should, which is the pattern seen in asthma.</p>
+      <p class="src">Source: Salvi S. et al., Lung India 2021; 38(5): 408–415.</p>
+    </div>
+  </section>
+
+  <section data-step="6">
+    <div class="copy card">
+      <h2>Like smoking, without lighting a cigarette.</h2>
+      <p class="hi" lang="hi">बिना सिगरेट जलाए, सिगरेट पीने जैसा।</p>
+      <p>Researchers at Berkeley Earth estimate that breathing 22 µg/m³ of PM2.5 for a day does roughly as much harm as smoking one cigarette. Using that rule of thumb:</p>
+      <div class="cigs reveal">
+        <div><strong>~4</strong><span>cigarettes a day at Delhi's 2024 average of 91.6 µg/m³</span><p class="row" data-n="4"></p></div>
+        <div><strong>~11</strong><span>cigarettes on a winter day above 250 µg/m³</span><p class="row" data-n="11"></p></div>
+      </div>
+      <p>This is a comparison of harm, not a medical measurement, and it applies to everyone breathing the air, including babies.</p>
+      <p class="src">Sources: Berkeley Earth, Air Pollution and Cigarette Equivalence; IQAir 2024; AQLI. Cigarette counts are our division of these figures.</p>
+    </div>
+  </section>
+
+  <section data-step="7">
+    <div class="copy card">
+      <h2>Years you don't get back.</h2>
+      <p class="hi" lang="hi">ज़िंदगी के साल जो वापस नहीं आते।</p>
+      <div class="years reveal"><strong data-count="8.2" data-dec="1">0</strong><span>years of life expectancy lost by the average Delhi resident, compared with air that meets the WHO guideline</span></div>
+      <p>The University of Chicago's Air Quality Life Index puts Delhi's 2023 PM2.5 level at 88.4 µg/m³. Even meeting India's own standard of 40 µg/m³ would give back about 4.7 of those years. Across India, the average loss is 3.5 years.</p>
+      <p class="src">Source: Air Quality Life Index (EPIC, University of Chicago), 2025 report on 2023 data.</p>
+    </div>
+  </section>
+
+  <section data-step="8">
+    <div class="copy card wide">
+      <h2>What you can do about it.</h2>
+      <p class="hi" lang="hi">आप क्या कर सकते हैं।</p>
+      <div class="todo reveal">
+        <div><h3>Check before you step out</h3><p>Look at the AQI each morning, for example on CPCB's SAMEER app. On Poor, Very Poor and Severe days, move runs and outdoor play indoors.</p></div>
+        <div><h3>Wear a mask that filters</h3><p>Cloth and surgical masks let fine particles through. A well-fitted N95 or N99 respirator filters most of them.</p></div>
+        <div><h3>Clean the air at home</h3><p>An air purifier with a true HEPA filter, run in a room with the windows shut, lowers indoor PM2.5. Size it to the room.</p></div>
+        <div><h3>Don't add to it</h3><p>No burning of waste, leaves or firecrackers. Share rides, use the Metro and keep vehicles serviced.</p></div>
+        <div><h3>Protect the most exposed</h3><p>Children, older people and anyone with asthma, heart or lung disease feel bad days first. Plan their time outdoors around the AQI.</p></div>
+        <div><h3>Ask for cleaner air</h3><p>Most of the pollution is from vehicles, dust, industry and burning. Those are fixed by policy, so support clean-air rules and report open burning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources" data-step="9">
+    <div class="copy card wide">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.iqair.com/newsroom/2021-WHO-air-quality-guidelines">WHO Global Air Quality Guidelines 2021 (summary by IQAir)</a></li>
+        <li><a href="https://www.downtoearth.org.in/environment/no-surprises-as-delhi-continues-to-be-most-polluted-capital-13-out-of-20-most-polluted-cities-found-in-india">IQAir World Air Quality Report 2024, as reported by Down To Earth</a></li>
+        <li><a href="https://aqli.epic.uchicago.edu/wp-content/uploads/2024/12/Delhi-Air-Pollution_8-Things-You-Should-Know.pdf">AQLI: Delhi Air Pollution, 8 Things You Should Know</a></li>
+        <li><a href="https://aqli.epic.uchicago.edu/post/delhi-residents-losing-8-2-years-of-their-lives-to-high-air-pollution-report-en">AQLI: Delhi residents losing 8.2 years of their lives</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health">WHO fact sheet: Ambient (outdoor) air quality and health</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8509169">Salvi et al., Lung India 2021: air pollution and lung function in schoolchildren</a></li>
+        <li><a href="https://berkeleyearth.org/air-pollution-and-cigarette-equivalence">Berkeley Earth: Air Pollution and Cigarette Equivalence</a></li>
+        <li><a href="https://www.epa.gov/pm-pollution/particulate-matter-pm-basics">US EPA: Particulate Matter Basics</a></li>
+        <li><a href="https://cpcb.nic.in/">Central Pollution Control Board (CPCB): National Air Quality Index</a></li>
+      </ul>
+      <p class="note">The 3D lungs are a stylised illustration, not an anatomical or medical model. Figures are as published by the sources above; check them for the latest data.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>Pollution Detector · Built with Three.js · Breathe carefully.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
