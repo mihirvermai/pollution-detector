@@ -97,19 +97,32 @@ footer{position:relative;z-index:2;text-align:center;padding:32px 16px 48px;colo
 .hero .copy{background:rgba(255,253,249,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:20px;padding:clamp(18px,2.5vw,28px)}
 @media(max-width:820px){
   body{font-size:16px}
-  section{min-height:170vh;align-items:flex-start;padding:62vh 14px 20vh}
-  .hero{min-height:120vh;padding-top:58vh}
+  section{min-height:100vh;align-items:flex-end;padding:70px 10px 2.5vh}
+  .card{padding:14px 16px;border-radius:16px}
+  .card .more,section:not(.sources) .src{display:none}
+  h2{font-size:clamp(21px,6vw,26px)}
+  .hi{font-size:15px;margin-bottom:.4em}
+  .card .big{font-size:clamp(38px,12vw,52px);margin:.05em 0}
+  .card p{margin-bottom:.4em;font-size:15px;line-height:1.45}
+  .yr{margin-bottom:.2em}
+  .try label{margin:2px 0 4px}
+  .btn{min-height:48px;margin:6px 0 2px}
+  .result{font-size:15px;margin:6px 0;min-height:2.6em}
+  .result strong{font-size:22px}
+  .todo{grid-template-columns:1fr 1fr;gap:8px}
+  .todo div{padding:10px}
+  .todo p{font-size:13px}
   .card{background:rgba(255,253,249,.92);padding:20px}
   .copy,.card.wide{max-width:100%}
-  h1{font-size:clamp(36px,10vw,56px)}
-  .lead{font-size:17px}
+  h1{font-size:clamp(30px,9vw,44px)}
+  .lead{font-size:15px;margin-bottom:.3em}
   .big{font-size:clamp(52px,16vw,80px)}
   .hero .copy{background:rgba(255,253,249,.82)}
   .bar{gap:10px;padding:10px 14px}
   .brand{font-size:15px;white-space:nowrap}
   .hud b{white-space:nowrap}
   #motion{min-height:40px;padding:0 12px;font-size:13px}
-  .hint{margin-top:1em}
+  .hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
