@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pollution Detector: Delhi's air and your lungs</title>
-<meta name="claude:search" content="A scroll-driven 3D story about how breathing Delhi's polluted air damages human lungs. A see-through 3D human whose lungs fill with smog and turn black year by year as you scroll, and an interactive section lets you pick how many years you have lived in Delhi and press Breathe to watch the lungs darken. Short, hard-hitting facts on PM2.5, winter smog, children, cigarette equivalents and life expectancy, with sources. Dark smoggy look, an air pollution explainer.">
-<meta name="description" content="Watch a pair of lungs breathe Delhi's air. A scroll-driven 3D story with sourced facts from WHO, IQAir, AQLI and peer-reviewed research.">
+<meta name="claude:search" content="A scroll-driven 3D story about how breathing Delhi's polluted air damages human lungs. A realistic full-body 3D human breathes in front of a hazy Delhi skyline (Qutub Minar, India Gate, Lotus Temple, Jama Masjid) while his lungs, visible through his chest, fill with smog and turn fully black year by year as you scroll. An interactive section lets you pick how many years you have lived in Delhi and press Breathe to watch the lungs darken. Short, hard-hitting facts on PM2.5, winter smog, children, cigarette equivalents and life expectancy, with sources. Light, smoggy look that gets hazier as the years pass; works on phones. An air pollution explainer.">
+<meta name="description" content="Watch a person breathe Delhi's air for 30 years. A scroll-driven 3D story with sourced facts from WHO, IQAir, AQLI and peer-reviewed research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <body>
 <a class="skip" href="#story">Skip to the story</a>
 
-<div id="stage" aria-hidden="true"><canvas id="scene"></canvas><div class="haze"></div></div>
+<div id="stage" aria-hidden="true"><div id="sky"></div><canvas id="scene"></canvas><div class="haze"></div><p id="loading">Loading the 3D body…</p></div>
 
 <header class="bar">
   <span class="brand">Pollution Detector</span>
@@ -134,14 +134,15 @@
         <li><a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health">WHO fact sheet: Ambient air quality and health</a> (4.5 million deaths, 68% heart disease and stroke)</li>
         <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8509169">Salvi et al., Lung India 2021</a> (29.4% vs 22.6% airflow obstruction)</li>
         <li><a href="https://berkeleyearth.org/air-pollution-and-cigarette-equivalence">Berkeley Earth: Air Pollution and Cigarette Equivalence</a></li>
+        <li>3D human: <a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox avatar library</a>, MIT License</li>
       </ul>
-      <p class="note">The 3D body and lungs are an artistic illustration, not a medical model. Cigarette counts are our arithmetic: years × 365 × (91.6 ÷ 22).</p>
+      <p class="note">The 3D body, the chest window and the lungs are an artistic illustration, not a medical model. Cigarette counts are our arithmetic: years × 365 × (91.6 ÷ 22).</p>
     </div>
   </section>
 
 </main>
 
-<footer>Pollution Detector · Built with Three.js · Breathe carefully.</footer>
+<footer>Pollution Detector · Built with Three.js · 3D human from Microsoft Rocketbox (MIT) · Breathe carefully.</footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="main.js"></script>
