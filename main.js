@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { buildSkyline } from './skyline.js?v=4.5';
+import { buildSkyline } from './skyline.js?v=4.6';
 
 /* Berkeley Earth: 22 µg/m³ for a day ≈ 1 cigarette. Delhi 2024 average: 91.6 µg/m³ (IQAir). */
 const CIGS_PER_DAY = 91.6 / 22;
@@ -414,8 +414,8 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     const i0 = Math.floor(smooth), i1 = Math.min(STOPS.length - 1, i0 + 1), k = smooth - i0, e = k * k * (3 - 2 * k);
     if (narrow) {
       // phones: the body stays pinned and framed the same way; only the years change
-      look.set(0, 1.12, 0);
-      camera.position.set(0, 1.25, 3.5 * Math.max(1, 0.62 / camera.aspect));
+      look.set(0, 1.18, 0);
+      camera.position.set(0, 1.3, 3.9 * Math.max(1, 0.62 / camera.aspect));
     } else {
       look.fromArray(STOPS[i0][1]).lerp(B.fromArray(STOPS[i1][1]), e);
       A.fromArray(STOPS[i0][0]).lerp(B.fromArray(STOPS[i1][0]), e);
