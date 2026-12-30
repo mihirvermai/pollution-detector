@@ -134,9 +134,9 @@ diffuseColor.rgb *= 0.86 + 0.14*smoothstep(0.0,0.06,web);
 float n = fbm(vObj*3.0+7.0) + 0.18*fbm(vObj*15.0);
 float th = 1.02 - uDamage*1.25;
 float spot = smoothstep(th, th+0.07, n);
-vec3 soot = vec3(0.055,0.045,0.04)*(0.6+0.8*fbm(vObj*20.0));
+vec3 soot = vec3(0.03,0.025,0.022)*(0.6+0.8*fbm(vObj*20.0));
 diffuseColor.rgb = mix(diffuseColor.rgb, soot, spot*0.97);
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03,0.026,0.024)*(0.7+0.6*fbm(vObj*9.0)), smoothstep(0.5,1.0,uDamage));`);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012,0.01,0.009)*(0.6+0.8*fbm(vObj*9.0)), smoothstep(0.45,0.95,uDamage));`);
   };
 
   const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -429,8 +429,10 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     uDamage.value = d;
     uSkinD.value = d;
     uXray.value = Math.min(1, 0.6 + smooth * 0.4);
-    lungMat.roughness = 0.42 + d * 0.35;
-    lungMat.clearcoat = 0.55 - d * 0.3;
+    lungMat.roughness = 0.42 + d * 0.4;
+    lungMat.clearcoat = 0.55 - d * 0.4;
+    lungMat.envMapIntensity = 0.8 * (1 - d * 0.75);
+    lungMat.sheen = 1 - d * 0.85;
     lungMat.sheenColor.set('#ffc4c4').lerp(AIR_DIRTY, d);
     lungMat.emissiveIntensity = 0.6 * (1 - d);
     airMat.color.copy(AIR_CLEAN).lerp(AIR_DIRTY, d * 0.85);
