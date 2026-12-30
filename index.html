@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pollution Detector: Delhi's air and your lungs</title>
-<meta name="claude:search" content="A scroll-driven 3D story about how breathing Delhi's polluted air damages human lungs. A realistic 3D pair of lungs fills with smog and turns black as you scroll, and an interactive section lets you pick how many years you have lived in Delhi and press Breathe to watch the lungs darken. Short, hard-hitting facts on PM2.5, winter smog, children, cigarette equivalents and life expectancy, with sources. Dark smoggy look, an air pollution explainer.">
+<meta name="claude:search" content="A scroll-driven 3D story about how breathing Delhi's polluted air damages human lungs. A see-through 3D human whose lungs fill with smog and turn black year by year as you scroll, and an interactive section lets you pick how many years you have lived in Delhi and press Breathe to watch the lungs darken. Short, hard-hitting facts on PM2.5, winter smog, children, cigarette equivalents and life expectancy, with sources. Dark smoggy look, an air pollution explainer.">
 <meta name="description" content="Watch a pair of lungs breathe Delhi's air. A scroll-driven 3D story with sourced facts from WHO, IQAir, AQLI and peer-reviewed research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,76 +18,85 @@
 
 <header class="bar">
   <span class="brand">Pollution Detector</span>
+  <div class="hud" aria-hidden="true"><b id="hudYear">Day 1</b><span id="hudCigs">in Delhi</span></div>
   <div class="meter" aria-hidden="true"><span>Lung damage</span><i><b id="meterFill"></b></i></div>
   <button id="motion" type="button" aria-pressed="false">Pause motion</button>
 </header>
 
 <main id="story">
 
-  <section class="hero" data-step="0">
+  <section class="hero" data-step="0" data-year="0">
     <div class="copy">
-      <h1>These are your lungs.</h1>
-      <p class="hi" lang="hi">ये आपके फेफड़े हैं।</p>
-      <p class="lead">Pink. Soft. Breathing for you, every few seconds, your whole life.<br>Now scroll, and let them breathe Delhi.</p>
+      <h1>This is you. Day one in Delhi.</h1>
+      <p class="hi" lang="hi">ये आप हैं। दिल्ली में पहला दिन।</p>
+      <p class="lead">Clean, pink lungs. From now on, every breath is Delhi's air.<br>Scroll to live here, year by year.</p>
       <p class="hint">Scroll</p>
     </div>
   </section>
 
-  <section data-step="1">
+  <section data-step="1" data-year="1">
     <div class="copy card">
-      <h2>You can't see what's hurting them.</h2>
-      <p class="hi" lang="hi">जो नुकसान कर रहा है, वो दिखता ही नहीं।</p>
-      <p class="big">30×</p>
-      <p>thinner than a human hair. That is PM2.5. Your nose can't stop it. It goes straight to the deepest part of your lungs.</p>
-      <p class="src">US EPA</p>
+      <p class="yr">Year 1</p>
+      <h2>You can't see it. It's already inside.</h2>
+      <p class="hi" lang="hi">दिखता नहीं, पर अंदर पहुँच चुका है।</p>
+      <p>PM2.5 is 30 times thinner than a hair. Your nose can't stop it. Delhi's air carries 18 times the safe limit.</p>
+      <p class="big">1,520</p>
+      <p>cigarettes' worth of harm, in your first year.</p>
+      <p class="src">US EPA · WHO 2021 · IQAir 2024 · Berkeley Earth</p>
     </div>
   </section>
 
-  <section data-step="2">
+  <section data-step="2" data-year="5">
     <div class="copy card">
-      <h2>Delhi breathes 18 times the safe limit.</h2>
-      <p class="hi" lang="hi">दिल्ली सुरक्षित सीमा से 18 गुना ज़हरीली हवा में साँस लेती है।</p>
-      <div class="bars reveal" id="bars"></div>
-      <p>On the worst winter days, it is <b>50 times</b> the limit.</p>
-      <p class="src">WHO 2021 · IQAir 2024 · AQLI. PM2.5 in µg/m³.</p>
-    </div>
-  </section>
-
-  <section data-step="3">
-    <div class="copy card">
-      <h2>It doesn't stay in your lungs.</h2>
-      <p class="hi" lang="hi">ये फेफड़ों में ही नहीं रुकता।</p>
-      <p>The finest particles pass into your blood. That is why most air-pollution deaths are not from lung disease.</p>
-      <p class="big">68%</p>
-      <p>of the 4.5 million deaths a year worldwide from this kind of air are heart disease and strokes.</p>
+      <p class="yr">Year 5</p>
+      <h2>It's in your blood now.</h2>
+      <p class="hi" lang="hi">अब ये आपके ख़ून में है।</p>
+      <p>The finest particles cross from the lungs into the bloodstream. That's why 68% of deaths from this air are heart disease and strokes.</p>
+      <p class="big">7,600</p>
+      <p>cigarettes' worth, so far.</p>
       <p class="src">WHO</p>
     </div>
   </section>
 
-  <section data-step="4">
+  <section data-step="3" data-year="10">
     <div class="copy card">
-      <h2>Children pay first.</h2>
-      <p class="hi" lang="hi">सबसे पहले कीमत बच्चे चुकाते हैं।</p>
-      <p class="big">29%</p>
-      <p>Nearly 1 in 3 Delhi schoolchildren tested had blocked airflow in their lungs. In cleaner Kottayam and Mysuru it was 23%.</p>
+      <p class="yr">Year 10</p>
+      <h2>Every winter leaves a mark.</h2>
+      <p class="hi" lang="hi">हर सर्दी एक दाग़ छोड़ जाती है।</p>
+      <p>On the worst winter days, Delhi's air is 50 times the safe limit. The black patches spread a little more each season.</p>
+      <p class="big">15,200</p>
+      <p>cigarettes' worth. You never lit one.</p>
+      <p class="src">AQLI</p>
+    </div>
+  </section>
+
+  <section data-step="4" data-year="20">
+    <div class="copy card">
+      <p class="yr">Year 20</p>
+      <h2>If you grew up here, it started early.</h2>
+      <p class="hi" lang="hi">अगर आप यहीं बड़े हुए, तो ये बचपन से शुरू हुआ।</p>
+      <p>Nearly 1 in 3 Delhi schoolchildren tested had blocked airflow in their lungs: 29%, against 23% in cleaner cities.</p>
+      <p class="big">30,400</p>
+      <p>cigarettes' worth.</p>
       <p class="src">Lung India, 2021</p>
     </div>
   </section>
 
-  <section data-step="5">
+  <section data-step="5" data-year="30">
     <div class="copy card">
-      <h2>4 cigarettes a day. Without lighting one.</h2>
-      <p class="hi" lang="hi">रोज़ 4 सिगरेट, बिना एक भी जलाए।</p>
-      <p class="row reveal" data-n="4"></p>
-      <p>That is what an average day of Delhi's air does to you. On a bad winter day, it is 11. A newborn breathes the same air.</p>
-      <p class="src">Berkeley Earth rule of thumb (22 µg/m³ ≈ 1 cigarette) applied to IQAir 2024 and AQLI figures</p>
+      <p class="yr">Year 30</p>
+      <h2>This is what it costs.</h2>
+      <p class="hi" lang="hi">इसकी कीमत ये है।</p>
+      <p class="big">8.2 years</p>
+      <p>of life, lost by the average person who lives in Delhi. That's 45,600 cigarettes' worth of air, and not one was your choice.</p>
+      <p class="src">Air Quality Life Index, University of Chicago (2023 data)</p>
     </div>
   </section>
 
   <section class="try" data-step="6" id="try">
     <div class="copy card">
-      <h2>Now it's your turn.</h2>
-      <p class="hi" lang="hi">अब आप देखिए।</p>
+      <h2>Now see your own lungs.</h2>
+      <p class="hi" lang="hi">अब अपने फेफड़े देखिए।</p>
       <label for="years">How many years have you lived in Delhi?</label>
       <div class="slide">
         <input id="years" type="range" min="0" max="40" step="1" value="0" aria-describedby="yearsOut">
@@ -96,24 +105,14 @@
       <button id="breathe" type="button" class="btn">Breathe Delhi air</button>
       <p class="result" id="yearsOut" aria-live="polite">Your lungs are still clean.</p>
       <button id="reset" type="button" class="ghost">Reset</button>
-      <p class="src">Each press adds one year. Cigarette figures use the 4-a-day average above. The lungs are an illustration.</p>
+      <p class="src">Each press adds one year. Figures use Delhi's 2024 average and Berkeley Earth's rule (22 µg/m³ for a day ≈ 1 cigarette). The body is an illustration.</p>
     </div>
   </section>
 
   <section data-step="7">
-    <div class="copy card">
-      <h2>8.2 years.</h2>
-      <p class="hi" lang="hi">ज़िंदगी के 8.2 साल।</p>
-      <p class="lead">That is how much life Delhi's air takes from the average person who lives here.</p>
-      <p>Birthdays. Weddings. Grandchildren. Gone, to air you didn't choose.</p>
-      <p class="src">Air Quality Life Index, University of Chicago (2023 data)</p>
-    </div>
-  </section>
-
-  <section data-step="8">
     <div class="copy card wide">
-      <h2>You can't clean the air alone. You can protect your lungs today.</h2>
-      <p class="hi" lang="hi">हवा अकेले साफ़ नहीं कर सकते, पर आज से फेफड़े बचा सकते हैं।</p>
+      <h2>You can't stop breathing. So protect every breath.</h2>
+      <p class="hi" lang="hi">साँस लेना बंद नहीं कर सकते, तो हर साँस को बचाइए।</p>
       <div class="todo reveal">
         <div><h3>Check the AQI</h3><p>Every morning. Skip outdoor runs on Poor and worse days.</p></div>
         <div><h3>Wear an N95</h3><p>Cloth and surgical masks let PM2.5 through.</p></div>
@@ -123,7 +122,7 @@
     </div>
   </section>
 
-  <section class="sources" data-step="9">
+  <section class="sources" data-step="8">
     <div class="copy card wide">
       <h2>Sources</h2>
       <ul>
@@ -136,7 +135,7 @@
         <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8509169">Salvi et al., Lung India 2021</a> (29.4% vs 22.6% airflow obstruction)</li>
         <li><a href="https://berkeleyearth.org/air-pollution-and-cigarette-equivalence">Berkeley Earth: Air Pollution and Cigarette Equivalence</a></li>
       </ul>
-      <p class="note">The 3D lungs are an artistic illustration, not a medical model.</p>
+      <p class="note">The 3D body and lungs are an artistic illustration, not a medical model. Cigarette counts are our arithmetic: years × 365 × (91.6 ÷ 22).</p>
     </div>
   </section>
 

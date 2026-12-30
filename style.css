@@ -88,3 +88,8 @@ footer{position:relative;z-index:2;text-align:center;padding:32px 16px 48px;colo
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.row.reveal i{opacity:1;transform:none}
 }
+.hud{display:flex;align-items:baseline;gap:8px;margin-left:24px}
+.hud b{font-family:Sora,sans-serif;font-size:20px;color:var(--ink)}
+.hud span{font-size:13px;color:var(--soft)}
+.yr{font-family:Sora,sans-serif;font-weight:800;color:var(--smog);font-size:15px;margin:0 0 .4em}
+@media(max-width:600px){.hud{margin-left:auto}.hud span{display:none}}
