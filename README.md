@@ -2,7 +2,7 @@
 
 A scroll-driven 3D story about what breathing Delhi's air does to your lungs.
 
-As you scroll, a stylised pair of lungs built in Three.js breathes in smog particles, darkens and slows down, while each section explains one part of the problem:
+As you scroll, a realistic 3D man stands in front of a hazy Delhi skyline (Qutub Minar, India Gate, Lotus Temple, Jama Masjid, the Metro) and breathes. His lungs show through a window in his chest and turn from pink to fully black over 30 years, while the sky fills with smog. Each section explains one part of the problem:
 
 1. What PM2.5 is and how small it is
 2. Delhi's PM2.5 levels compared with the WHO guideline and India's standard
@@ -42,4 +42,10 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
 
 - `index.html` – the story and its content
 - `style.css` – layout and styles
-- `main.js` – the Three.js scene, scroll-driven camera and charts
+- `main.js` – the Three.js scene: the human, the lungs, breathing and the scroll-driven camera
+- `skyline.js` – the Delhi skyline layers and smog
+- `assets/human/` – the 3D human and its textures
+
+## Credits
+
+The 3D human is the avatar Male_Adult_17 from the [Microsoft Rocketbox avatar library](https://github.com/microsoft/Microsoft-Rocketbox), MIT License (see `assets/human/LICENSE-Rocketbox.txt`). The lungs and the skyline are drawn in code.
