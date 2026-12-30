@@ -140,9 +140,9 @@ export function buildSkyline(root) {
       L.near.style.color = rgb(mix(...C.near, d));
       L.far.style.opacity = (0.85 - d * 0.5).toFixed(3);
       L.mid.style.opacity = (0.92 - d * 0.3).toFixed(3);
-      L.s1.style.opacity = (0.15 + d * 0.85).toFixed(3);
-      L.s2.style.opacity = (0.1 + d * 0.8).toFixed(3);
-      L.s3.style.opacity = (0.05 + d * 0.7).toFixed(3);
+      L.s1.style.opacity = (0.04 + d * 0.96).toFixed(3);
+      L.s2.style.opacity = (0.03 + d * 0.9).toFixed(3);
+      L.s3.style.opacity = (d * 0.75).toFixed(3);
       L.sun.style.opacity = (0.95 - d * 0.45).toFixed(3);
       L.sun.style.background = `radial-gradient(circle, ${rgb(mix([255, 252, 236], [236, 150, 80], d))} 0 38%, rgba(255,240,200,${(0.5 - d * 0.35).toFixed(2)}) 40%, transparent 70%)`;
     }

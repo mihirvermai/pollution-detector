@@ -40,15 +40,19 @@ const hudYear = $('#hudYear'), hudCigs = $('#hudCigs');
 const updateSky = buildSkyline($('#sky'));
 const frontHaze = $('#stage .haze');
 const loading = $('#loading');
+const DEBUG = /[?&]debug/.test(location.search);
+const say = (m) => { if (!DEBUG) return; loading.hidden = false; loading.textContent += ' | ' + m; };
+if (DEBUG) addEventListener('error', (e) => say('ERR ' + e.message));
 
 /* ---------- Three.js ---------- */
 const canvas = $('#scene');
 let renderer = null;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance' }); }
-catch (err) { loading.hidden = true; }
+catch (err) { loading.hidden = true; say('no WebGL: ' + err.message); }
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  if (DEBUG) renderer.debug.onShaderError = (gl, prog, vs, fs) => say('SHADER ' + (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || '').slice(0, 300));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -339,7 +343,8 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     skin.parent.add(cavity);
 
     loading.hidden = true;
-  }, undefined, () => { loading.hidden = true; });
+    say('model ok, verts ' + skin.geometry.attributes.position.count);
+  }, undefined, (err) => { loading.hidden = true; say('model failed ' + (err && err.message)); });
 
   /* ---- The journey: a camera stop and a year for each section ---- */
   const STOPS = [
