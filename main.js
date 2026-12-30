@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { buildSkyline } from './skyline.js?v=4.2';
+import { buildSkyline } from './skyline.js?v=4.3';
 
 /* Berkeley Earth: 22 µg/m³ for a day ≈ 1 cigarette. Delhi 2024 average: 91.6 µg/m³ (IQAir). */
 const CIGS_PER_DAY = 91.6 / 22;
@@ -389,7 +389,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w < 700 ? 46 : 38;
-    camera.setViewOffset(w, h, narrow ? 0 : -w * 0.2, narrow ? h * 0.1 : 0, w, h);
+    camera.setViewOffset(w, h, narrow ? 0 : -w * 0.2, narrow ? h * 0.05 : 0, w, h);
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(document.body);
