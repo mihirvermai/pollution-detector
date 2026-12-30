@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { buildSkyline } from './skyline.js?v=4.4';
+import { buildSkyline } from './skyline.js?v=4.5';
 
 /* Berkeley Earth: 22 µg/m³ for a day ≈ 1 cigarette. Delhi 2024 average: 91.6 µg/m³ (IQAir). */
 const CIGS_PER_DAY = 91.6 / 22;
@@ -363,6 +363,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
   const TRY = sections.findIndex((s) => s.id === 'try');
   const fill = $('#meterFill');
   const A = new THREE.Vector3(), B = new THREE.Vector3(), look = new THREE.Vector3();
+  let narrow = innerWidth < 820;
   let stepF = 0, smooth = 0, mx = 0, my = 0, paused = reduce, userD = 0, lastHud = '', prog = 0;
   const motionBtn = $('#motion');
   const syncBtn = () => { motionBtn.textContent = paused ? 'Play motion' : 'Pause motion'; motionBtn.setAttribute('aria-pressed', String(paused)); };
@@ -370,7 +371,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
   motionBtn.addEventListener('click', () => { paused = !paused; syncBtn(); });
 
   const readScroll = () => {
-    const mid = innerHeight / 2;
+    const mid = narrow ? innerHeight * 0.78 : innerHeight / 2;   // on phones the text sits under the pinned body
     let f = 0;
     for (let i = 0; i < sections.length; i++) {
       const r = sections[i].getBoundingClientRect();
@@ -382,14 +383,14 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
   addEventListener('scroll', readScroll, { passive: true });
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
 
-  let narrow = false;
   const resize = () => {
-    const w = innerWidth, h = innerHeight;
-    narrow = w < 820;
+    narrow = innerWidth < 820;
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w < 700 ? 46 : 38;
-    camera.setViewOffset(w, h, narrow ? 0 : -w * 0.2, narrow ? h * 0.2 : 0, w, h);
+    camera.fov = narrow ? 40 : 38;
+    if (narrow) camera.clearViewOffset();
+    else camera.setViewOffset(w, h, -w * 0.2, 0, w, h);
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(document.body);
@@ -411,10 +412,15 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     pulse = Math.max(0, pulse - dt * 0.9);
 
     const i0 = Math.floor(smooth), i1 = Math.min(STOPS.length - 1, i0 + 1), k = smooth - i0, e = k * k * (3 - 2 * k);
-    look.fromArray(STOPS[i0][1]).lerp(B.fromArray(STOPS[i1][1]), e);
-    A.fromArray(STOPS[i0][0]).lerp(B.fromArray(STOPS[i1][0]), e);
-    if (narrow) A.sub(look).multiplyScalar(1.3).add(look);
-    camera.position.copy(A).add(B.set(mx * 0.4, -my * 0.3, 0));
+    if (narrow) {
+      // phones: the body stays pinned and framed the same way; only the years change
+      look.set(0, 1.12, 0);
+      camera.position.set(0, 1.25, 3.5 * Math.max(1, 0.62 / camera.aspect));
+    } else {
+      look.fromArray(STOPS[i0][1]).lerp(B.fromArray(STOPS[i1][1]), e);
+      A.fromArray(STOPS[i0][0]).lerp(B.fromArray(STOPS[i1][0]), e);
+      camera.position.copy(A).add(B.set(mx * 0.4, -my * 0.3, 0));
+    }
     camera.lookAt(look);
 
     const yr = yearAt(smooth);
@@ -461,7 +467,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
       const ns = rest.get('noseScale');
       bones.Bip01_MNose.scale.set(ns.x * (1 + inhale * 0.07), ns.y, ns.z * (1 + inhale * 0.03));
     }
-    person.rotation.y = Math.sin(t * 0.15) * 0.16 + mx * 0.25;
+    person.rotation.y = narrow ? Math.sin(t * 0.15) * 0.08 : Math.sin(t * 0.15) * 0.16 + mx * 0.25;
 
     // air particles stream in through the nose while breathing in
     aMat.opacity = Math.min(0.95, (0.35 + d * 0.6) * Math.min(1, inhale + 0.15));
