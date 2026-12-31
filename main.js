@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { buildSkyline } from './skyline.js?v=5.0';
+import { buildSkyline } from './skyline.js?v=5.1';
 
 /* Berkeley Earth: 22 µg/m³ for a day ≈ 1 cigarette. Delhi 2024 average: 91.6 µg/m³ (IQAir). */
 const CIGS_PER_DAY = 91.6 / 22;
@@ -39,6 +39,7 @@ showYears();
 
 const hudYear = $('#hudYear'), hudCigs = $('#hudCigs');
 const updateSky = buildSkyline($('#sky'));
+updateSky(0, 0, 0, 0);   // clean sky until the 3D scene takes over (and as the look when WebGL is missing)
 const frontHaze = $('#stage .haze');
 const loading = $('#loading');
 const DEBUG = /[?&]debug/.test(location.search);
