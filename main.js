@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { buildSkyline } from './skyline.js?v=4.6';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { buildSkyline } from './skyline.js?v=5.0';
 
 /* Berkeley Earth: 22 µg/m³ for a day ≈ 1 cigarette. Delhi 2024 average: 91.6 µg/m³ (IQAir). */
 const CIGS_PER_DAY = 91.6 / 22;
@@ -51,12 +52,12 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: tr
 catch (err) { loading.hidden = true; say('no WebGL: ' + err.message); }
 
 if (renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   if (DEBUG) renderer.debug.onShaderError = (gl, prog, vs, fs) => say('SHADER ' + (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || '').slice(0, 300));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 1.06;
 
   const scene = new THREE.Scene();
   const FOG_CLEAN = new THREE.Color('#eef0ee'), FOG_SMOG = new THREE.Color('#cdbd98');
@@ -203,9 +204,76 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012,0.01,0.009)*(0.6+0.8*fbm(vOb
   }
   for (const s of [-1, 1]) lungs.add(tubeR(carina, new THREE.Vector3(s * 0.62, 0.3, 0), 0.11, 0.09));
 
+
+  /* ---- Real anatomy: lobes, bronchial tree, vessels, heart (BodyParts3D, CC BY-SA 2.1 JP) ---- */
+  const lobeMat = new THREE.MeshPhysicalMaterial({
+    color: '#ee8f93', roughness: 0.45, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.3,
+    sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color('#ffd0d0'), envMapIntensity: 0.9,
+    emissive: new THREE.Color('#3a0a0c'), emissiveIntensity: 0.5, transparent: true, opacity: 0.8, fog: false,
+  });
+  lobeMat.onBeforeCompile = (sh) => {
+    sh.uniforms.uDamage = uDamage;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position * 0.14;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vObj; uniform float uDamage;
+float h3(vec3 p){p=fract(p*0.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int k=0;k<5;k++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+float lob = fbm(vObj*5.0);
+diffuseColor.rgb *= 0.8 + 0.34*lob;
+float cell = abs(vn(vObj*30.0)-0.5);
+diffuseColor.rgb *= 0.82 + 0.18*smoothstep(0.0,0.05,cell);
+float n = fbm(vObj*3.0+7.0) + 0.18*fbm(vObj*15.0);
+float th = 1.02 - uDamage*1.25;
+float spot = smoothstep(th, th+0.07, n);
+vec3 soot = vec3(0.03,0.025,0.022)*(0.6+0.8*fbm(vObj*20.0));
+diffuseColor.rgb = mix(diffuseColor.rgb, soot, spot*0.97);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012,0.01,0.009)*(0.6+0.8*fbm(vObj*9.0)), smoothstep(0.45,0.95,uDamage));
+diffuseColor.a = mix(diffuseColor.a, 1.0, max(spot, smoothstep(0.3,0.7,uDamage)));`);
+  };
+  const organMats = {
+    airway: new THREE.MeshPhysicalMaterial({ color: '#f1e4d6', roughness: 0.4, clearcoat: 0.5, envMapIntensity: 0.7, fog: false }),
+    artery: new THREE.MeshPhysicalMaterial({ color: '#4d6fc0', roughness: 0.35, clearcoat: 0.6, envMapIntensity: 0.7, fog: false }),
+    vein: new THREE.MeshPhysicalMaterial({ color: '#c23a3e', roughness: 0.35, clearcoat: 0.6, envMapIntensity: 0.7, fog: false }),
+    heart: new THREE.MeshPhysicalMaterial({ color: '#8f2b2b', roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.25, envMapIntensity: 0.8, fog: false }),
+  };
+  const ORGAN_BASE = Object.fromEntries(Object.entries(organMats).map(([k, m]) => [k, m.color.clone()]));
+  const ORGAN_SOOT = new THREE.Color('#2a2420');
+  const organs = new THREE.Group();     // pivot at the middle of the lungs, for breathing
+  organs.position.set(0, 126, 0);
+  organs.visible = false;
+  person.add(organs);
+  let organsReady = false;
+  new GLTFLoader().load(`${document.documentElement.dataset.organs || 'assets/organs/'}lungs.glb`, (g) => {
+    g.scene.position.set(0, -126, 0);
+    g.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const n = o.name;
+      o.material = n.startsWith('lobe') ? lobeMat
+        : /trachea|bronchi/.test(n) ? organMats.airway
+        : /artery/.test(n) ? organMats.artery
+        : /vein/.test(n) ? organMats.vein : organMats.heart;
+      o.renderOrder = n.startsWith('lobe') ? 1.5 : 1;
+    });
+    organs.add(g.scene);
+    organs.visible = true;
+    lungs.visible = false;     // the drawn lungs were the stand-in until the real ones load
+    organsReady = true;
+  });
+  // light the organs from the front of the chest
+  const chestLight = new THREE.PointLight('#fff2ea', 2.2, 2.2, 2);
+  chestLight.position.set(0, 128, 45);
+  person.add(chestLight);
+
   /* ---- Air entering through the nose on every breath (cm, person space) ---- */
   const airPath = (s) => new THREE.CatmullRomCurve3([
-    [0, 166, 42], [0, 165.3, 17], [0, 163.5, 9], [0, 157, 2], [0, 147, -0.5], [0, 136, -0.5], [s * 4.5, 131, -0.5], [s * 8, 126, 0],
+    [0, 166, 42], [0, 165.3, 17], [0, 163.5, 9], [0, 156, 2], [0, 146, -0.6], [0, 134, -0.8], [s * 4, 130, -0.8], [s * 7.5, 125, 0],
   ].map((q) => new THREE.Vector3(...q)));
   const paths = [airPath(-1), airPath(1)];
   const AN = mobile ? 260 : 420;
@@ -253,7 +321,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012,0.01,0.009)*(0.6+0.8*fbm(vOb
 
   // W is the posed vertex in person space (cm). The chest window and the breath both use it.
   const WIN = `
-float xwin(vec3 W){ vec2 q = (W.xy - vec2(0.0,127.0)) / vec2(17.0,19.5); return (1.0 - smoothstep(0.62,1.0,length(q))) * smoothstep(-4.0,4.0,W.z); }`;
+float xwin(vec3 W){ vec2 q = (W.xy - vec2(0.0,127.0)) / vec2(17.0,19.5); return (1.0 - smoothstep(0.8,1.0,length(q))) * smoothstep(-4.0,4.0,W.z); }`;
   const patchVertex = (sh) => {
     sh.uniforms.uBreath = uBreath;
     sh.vertexShader = sh.vertexShader
@@ -270,11 +338,11 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum)*vec3(.95,.92,.86), uSkinD*0.5
 diffuseColor.rgb *= 1.0 - uSkinD*0.12;`;
 
   const texLoader = new THREE.TextureLoader();
-  const RES = mobile ? 1024 : 2048;
+  const RES = 2048, RES_ROUGH = mobile ? 1024 : 2048;
   const ASSETS = document.documentElement.dataset.assets || 'assets/human/';
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const tex = (name, srgb) => {
-    const t = texLoader.load(`${ASSETS}${name}_${RES}.jpg`);
+    const t = texLoader.load(`${ASSETS}${name}_${/rough/.test(name) ? RES_ROUGH : RES}.jpg`);
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = aniso;
     return t;
@@ -295,9 +363,9 @@ diffuseColor.rgb *= 1.0 - uSkinD*0.12;`;
       if (part === 'body') {
         sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
 float xw = xwin(vW) * uXray;
-gl_FragColor.a *= 1.0 - 0.93*xw;
+gl_FragColor.a *= 1.0 - 0.97*xw;
 float edge = xw * (1.0 - xw) * 4.0;
-gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`);
+gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.1*uXray);`);
       }
     };
     return m;
@@ -327,7 +395,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     skin.renderOrder = 3;
 
     // inside of the chest, seen through the window
-    const cavMat = new THREE.MeshStandardMaterial({ color: '#7a3832', emissive: new THREE.Color('#4a1714'), roughness: 0.85, side: THREE.BackSide, fog: false });
+    const cavMat = new THREE.MeshStandardMaterial({ color: '#4a2320', emissive: new THREE.Color('#2a0e0c'), roughness: 0.9, side: THREE.BackSide, fog: false });
     cavMat.onBeforeCompile = (sh) => {
       patchVertex(sh);
       sh.uniforms.uXray = uXray;
@@ -443,6 +511,13 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     lungMat.sheenColor.set('#ffc4c4').lerp(AIR_DIRTY, d);
     lungMat.emissiveIntensity = 0.6 * (1 - d);
     airMat.color.copy(AIR_CLEAN).lerp(AIR_DIRTY, d * 0.85);
+    lobeMat.roughness = 0.45 + d * 0.4;
+    lobeMat.clearcoat = 0.6 - d * 0.45;
+    lobeMat.envMapIntensity = 0.9 * (1 - d * 0.75);
+    lobeMat.sheen = 1 - d * 0.85;
+    lobeMat.specularIntensity = 1 - d * 0.75;
+    lobeMat.emissiveIntensity = 0.5 * (1 - d);
+    for (const k in organMats) organMats[k].color.copy(ORGAN_BASE[k]).lerp(ORGAN_SOOT, d * (k === 'airway' ? 0.85 : 0.35));
     scene.fog.color.copy(FOG_CLEAN).lerp(FOG_SMOG, d);
     scene.fog.density = 0.012 + d * 0.03;
     fill.style.width = `${Math.round(d * 100)}%`;
@@ -456,6 +531,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75,0.2,0.2), edge*0.25*uXray);`)
     const inhale = Math.max(0, Math.cos(t * rate)) + pulse;
     uBreath.value = (br + 1) * 0.75;                     // cm of chest rise
     for (const L of [lungL, lungR]) { const s = 1 + br * 0.035; L.scale.set(s, 1 + br * 0.05, s); }
+    { const s = 1 + br * 0.03; organs.scale.set(s, 1 + br * 0.04, s); }
     if (bones.Bip01_Neck) {
       const lift = (br + 1) * 0.018;
       for (const [n, sgn] of [['Bip01_L_Clavicle', 1], ['Bip01_R_Clavicle', -1]]) {

@@ -1,0 +1,10 @@
+lungs.glb holds the lung lobes, trachea, bronchial tree, pulmonary arteries and veins,
+heart wall and aorta from BodyParts3D, reduced in detail, moved to this site's body
+and merged into one glTF file.
+
+BodyParts3D, (c) The Database Center for Life Science, licensed under
+CC Attribution-Share Alike 2.1 Japan: https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+Source: https://lifesciencedb.jp/bp3d/ (files taken from the mirror
+https://github.com/Kevin-Mattheus-Moerman/BodyParts3D)
+
+lungs.glb is shared under the same license (CC BY-SA 2.1 JP).

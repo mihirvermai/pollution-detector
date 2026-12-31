@@ -48,4 +48,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
 
 ## Credits
 
-The 3D human is the avatar Male_Adult_17 from the [Microsoft Rocketbox avatar library](https://github.com/microsoft/Microsoft-Rocketbox), MIT License (see `assets/human/LICENSE-Rocketbox.txt`). The lungs and the skyline are drawn in code.
+The 3D human is the avatar Male_Adult_17 from the [Microsoft Rocketbox avatar library](https://github.com/microsoft/Microsoft-Rocketbox), MIT License (see `assets/human/LICENSE-Rocketbox.txt`). The lungs, airways, pulmonary vessels and heart in `assets/organs/lungs.glb` come from BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (see `assets/organs/LICENSE-BodyParts3D.txt`); that file is shared under the same license. The skyline is drawn in code.
